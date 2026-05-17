@@ -1,17 +1,17 @@
 const birthdayConfig = {
   site: {
-    title: 'Happy Birthday Alya ✨',
-    description: 'A special birthday message for Alya',
+    title: 'Happy Birthday Putri ✨',
+    description: 'A special birthday message for Putri',
   },
 
   person: {
-    name: 'Alya',
-    nickname: 'Ayl',
-    birthDate: '2001-05-17',
+    name: 'Putri',
+    nickname: 'puput',
+    birthDate: '2000-12-25',
   },
 
   message: {
-    title: 'Untuk Alya ✨',
+    title: 'Untuk Putri ✨',
     content: `
 Selamat ulang tahun.
 
@@ -52,6 +52,16 @@ Terima kasih sudah bertahan sejauh ini.
     openButton: 'Open ✨',
     endingText: 'Forever grateful for you ✨',
   },
+
+  quote: {
+    enabled: true,
+
+    source: 'Mazmur 20:5 TB',
+
+    content: `
+        Kiranya diberikan-Nya kepadamu apa yang kaukehendaki dan dijadikan-Nya berhasil apa yang kaurancangkan.
+    `,
+ },
 }
 
 export default birthdayConfig

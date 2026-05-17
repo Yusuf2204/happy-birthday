@@ -1,0 +1,75 @@
+import { motion } from 'framer-motion'
+
+import birthdayConfig from '../config/birthday.config'
+
+export default function EndingScene({ show }) {
+  if (!show) return null
+
+  return (
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050816] text-white">
+      {/* Glow Background */}
+      <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-300/10 blur-3xl" />
+
+      <div className="container-custom relative z-10 text-center">
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 1,
+          }}
+          className="mb-6 text-sm uppercase tracking-[0.3em] text-yellow-300"
+        >
+          The End ✨
+        </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 1.2,
+            delay: 0.3,
+          }}
+          className="heading-font text-4xl leading-relaxed md:text-6xl"
+        >
+          {birthdayConfig.ui.endingText}
+        </motion.h1>
+
+        {birthdayConfig.quote?.enabled && (
+        <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{
+            duration: 1,
+            delay: 1,
+            }}
+            className="mx-auto mt-14 max-w-xl"
+        >
+            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-yellow-300/70">
+            {birthdayConfig.quote.source}
+            </p>
+
+            <p className="text-sm leading-[2] text-slate-400 italic md:text-base">
+            “{birthdayConfig.quote.content.trim()}”
+            </p>
+        </motion.div>
+        )}
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 1,
+            delay: 1,
+          }}
+          className="mt-10 text-sm tracking-[0.2em] text-slate-400"
+        >
+          Made with love ✨
+        </motion.p>
+      </div>
+    </section>
+  )
+}
