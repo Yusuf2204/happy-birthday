@@ -1,23 +1,35 @@
 const birthdayConfig = {
   site: {
-    title: 'Happy Birthday Putri ✨',
-    description: 'A special birthday message for Putri',
+    title: 'Happy Birthday Rahayu ✨',
+    description: 'A special birthday message for Rahayu',
   },
 
   person: {
-    name: 'Putri',
+    name: 'Rahayu',
     nickname: 'puput',
     birthDate: '2000-12-25',
   },
 
   message: {
-    title: 'Untuk Putri ✨',
+    title: 'Untuk Rahayu ✨',
     content: `
-Selamat ulang tahun.
+      Selamat ulang tahun.
 
-Semoga semua hal baik selalu datang kepadamu.
-Terima kasih sudah bertahan sejauh ini.
-`,
+      Semoga hidup bisa terasa sedikit lebih ringan untukmu.
+
+      Semoga pelan-pelan,
+      ada lebih banyak hari yang tenang,
+      lebih banyak alasan untuk tersenyum,
+      dan lebih banyak hal baik datang
+      tanpa harus selalu kamu perjuangkan sendirian.
+
+      Apa pun yang sedang atau pernah kamu lalui,
+      terima kasih sudah bertahan sampai hari ini.
+
+      Aku harap tahun ini memperlakukanmu dengan lebih baik.
+
+      You did well.
+    `,
   },
 
   theme: {

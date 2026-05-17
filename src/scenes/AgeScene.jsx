@@ -11,11 +11,11 @@ export default function AgeScene({ show, onNext, ...props }) {
   )
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050816] text-white">
+    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/85 backdrop-blur-[2px] text-white">
       {/* Soft Glow */}
       <div className="absolute bottom-0 left-1/2 h-[250px] w-[250px] -translate-x-1/2 rounded-full bg-yellow-300/10 blur-3xl" />
 
-      <div className="container-custom relative z-10 text-center">
+      <div className="container-custom relative z-20 text-center">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

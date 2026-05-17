@@ -1,5 +1,9 @@
 import { useRef, useState } from 'react'
 
+import GalaxyBackground from './components/effects/GalaxyBackground'
+import useBackgroundMusic from './hooks/useBackgroundMusic'
+import MusicToggle from './components/ui/MusicToggle'
+
 import CoverScene from './scenes/CoverScene'
 import RevealScene from './scenes/RevealScene'
 import AgeScene from './scenes/AgeScene'
@@ -8,6 +12,12 @@ import EndingScene from './scenes/EndingScene'
 
 export default function App() {
   const [opened, setOpened] = useState(false)
+
+  const {
+    playMusic,
+    toggleMute,
+    isMuted,
+  } = useBackgroundMusic()
 
   const revealRef = useRef(null)
   const ageRef = useRef(null)
@@ -23,13 +33,24 @@ export default function App() {
   const handleOpen = () => {
     setOpened(true)
 
-    setTimeout(() => {
+    playMusic()
+
+    requestAnimationFrame(() => {
       scrollToSection(revealRef)
-    }, 100)
+    })
   }
 
   return (
-    <main>
+    <main className="relative z-10">
+      <GalaxyBackground />
+
+      {opened && (
+        <MusicToggle
+          isMuted={isMuted}
+          onToggle={toggleMute}
+        />
+      )}
+
       <CoverScene onOpen={handleOpen} />
 
       <div ref={revealRef}>

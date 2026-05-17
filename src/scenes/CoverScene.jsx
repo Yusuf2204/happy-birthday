@@ -3,7 +3,7 @@ import birthdayConfig from '../config/birthday.config'
 
 export default function CoverScene({ onOpen }) {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050816] text-white">
+    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/85 backdrop-blur-[2px] text-white">
       <div className="container-custom text-center">
         <motion.p
           initial={{ opacity: 0 }}

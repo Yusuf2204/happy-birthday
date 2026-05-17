@@ -4,7 +4,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 20px;
 }
 
 body {
@@ -36,8 +37,15 @@ section {
   width: 100%;
   max-width: 768px;
   margin: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -45,5 +53,9 @@ section {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-snap-type: none;
   }
 }
