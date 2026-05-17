@@ -1,0 +1,37 @@
+import { motion } from 'framer-motion'
+import birthdayConfig from '../config/birthday.config'
+
+export default function CoverScene({ onOpen }) {
+  return (
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050816] text-white">
+      <div className="container-custom text-center">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+          className="mb-4 text-sm uppercase tracking-[0.4em] text-yellow-300"
+        >
+          For Someone Special ✨
+        </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="heading-font mb-10 text-5xl leading-tight md:text-7xl"
+        >
+          Happy Birthday
+        </motion.h1>
+
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={onOpen}
+          className="rounded-full border border-yellow-300 px-8 py-3 text-sm tracking-[0.2em] text-yellow-300 transition-all duration-300 hover:bg-yellow-300 hover:text-black"
+        >
+          {birthdayConfig.ui.openButton}
+        </motion.button>
+      </div>
+    </section>
+  )
+}
