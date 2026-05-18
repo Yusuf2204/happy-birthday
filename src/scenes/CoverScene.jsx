@@ -16,8 +16,20 @@ export default function CoverScene({ onOpen }) {
 
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
+          animate={{ opacity: 1, y: 0 , scale: [1, 1.015, 1], }}
+          transition={{
+            opacity: {
+              duration: 1,
+            },
+            y: {
+              duration: 1,
+            },
+            scale: {
+              duration: 5,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            },
+          }}
           className="heading-font mb-10 text-5xl leading-tight md:text-7xl"
         >
           Happy Birthday

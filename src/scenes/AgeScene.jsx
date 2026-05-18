@@ -51,6 +51,20 @@ export default function AgeScene({ show, onNext, ...props }) {
           years old ✨
         </motion.p>
 
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 1,
+            delay: 0.8,
+          }}
+          className="mt-5 text-sm italic text-slate-500"
+        >
+          And somehow,
+          you made it here ✨
+        </motion.p>
+
         <motion.button
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -61,8 +75,19 @@ export default function AgeScene({ show, onNext, ...props }) {
             onClick={onNext}
             className="mt-16 flex items-center justify-center gap-2 mx-auto text-sm tracking-[0.3em] text-yellow-300/70 transition hover:text-yellow-300"
         >
-            <span>↓</span>
-            <span>Continue</span>
+        <motion.span
+          animate={{
+            y: [0, 4, 0],
+          }}
+          transition={{
+            duration: 1.8,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        >
+          ↓
+        </motion.span>
+            <span>Something for you</span>
         </motion.button>
       </div>
     </section>

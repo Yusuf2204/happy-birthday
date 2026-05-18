@@ -1,4 +1,10 @@
-import { useRef, useState } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+
+import birthdayConfig from './config/birthday.config'
 
 import GalaxyBackground from './components/effects/GalaxyBackground'
 import useBackgroundMusic from './hooks/useBackgroundMusic'
@@ -12,6 +18,23 @@ import EndingScene from './scenes/EndingScene'
 
 export default function App() {
   const [opened, setOpened] = useState(false)
+
+  useEffect(() => {
+    document.title =
+      birthdayConfig.site.title
+
+    const metaDescription =
+      document.querySelector(
+        'meta[name="description"]'
+      )
+
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        'content',
+        birthdayConfig.site.description
+      )
+    }
+  }, [])
 
   const {
     playMusic,

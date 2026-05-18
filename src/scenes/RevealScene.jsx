@@ -90,8 +90,19 @@ export default function RevealScene({
           onClick={onNext}
           className="mx-auto mt-16 flex items-center justify-center gap-2 text-sm tracking-[0.3em] text-yellow-300/70 transition hover:text-yellow-300"
         >
-          <span>↓</span>
-          <span>Continue</span>
+        <motion.span
+          animate={{
+            y: [0, 4, 0],
+          }}
+          transition={{
+            duration: 1.8,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        >
+          ↓
+        </motion.span>
+          <span>A little more</span>
         </motion.button>
       </div>
     </section>

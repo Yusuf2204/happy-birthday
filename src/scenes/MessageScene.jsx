@@ -110,7 +110,18 @@ export default function MessageScene({
           onClick={onNext}
           className="mx-auto mt-20 md:mt-24 flex items-center justify-center gap-2 text-sm tracking-[0.3em] text-yellow-300/70 transition hover:text-yellow-300"
         >
-          <span>↓</span>
+        <motion.span
+          animate={{
+            y: [0, 4, 0],
+          }}
+          transition={{
+            duration: 1.8,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        >
+          ↓
+        </motion.span>
           <span>One Last Thing</span>
         </motion.button>
       </div>

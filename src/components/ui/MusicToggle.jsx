@@ -8,7 +8,7 @@ export default function MusicToggle({
     <motion.button
       initial={{
         opacity: 0,
-        y: -10,
+        y: -8,
       }}
       animate={{
         opacity: 1,
@@ -16,6 +16,13 @@ export default function MusicToggle({
       }}
       transition={{
         duration: 0.8,
+        ease: 'easeOut',
+      }}
+      whileHover={{
+        scale: 1.04,
+      }}
+      whileTap={{
+        scale: 0.96,
       }}
       onClick={onToggle}
       className="
@@ -24,21 +31,41 @@ export default function MusicToggle({
         top-5
         z-50
         flex
-        h-12
-        w-12
+        h-10
+        w-10
         items-center
         justify-center
         rounded-full
         border
-        border-yellow-300/20
-        bg-black/20
-        text-xl
-        backdrop-blur-md
-        transition
-        hover:border-yellow-300/50
+        border-white/10
+        bg-white/[0.03]
+        text-sm
+        text-slate-300
+        backdrop-blur-xl
+        transition-all
+        duration-300
+        hover:border-yellow-300/20
+        hover:bg-yellow-300/5
+        hover:text-yellow-200
       "
+      aria-label="Toggle music"
     >
-      {isMuted ? '🔇' : '🔊'}
+      <motion.span
+        key={isMuted ? 'muted' : 'playing'}
+        initial={{
+          opacity: 0,
+          scale: 0.8,
+        }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+        }}
+        transition={{
+          duration: 0.2,
+        }}
+      >
+        {isMuted ? '✕' : '♫'}
+      </motion.span>
     </motion.button>
   )
 }

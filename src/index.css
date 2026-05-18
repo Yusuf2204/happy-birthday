@@ -2,6 +2,12 @@
 
 @import "tailwindcss";
 
+html,
+body,
+#root {
+  min-height: 100dvh;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-snap-type: y proximity;
@@ -18,11 +24,16 @@ body {
 
   font-family: 'Poppins', sans-serif;
 
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 * {
   box-sizing: border-box;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 section {
@@ -31,6 +42,11 @@ section {
 
 .heading-font {
   font-family: 'Playfair Display', serif;
+}
+
+::selection {
+  background: rgba(255, 215, 0, 0.2);
+  color: #fff;
 }
 
 .container-custom {
