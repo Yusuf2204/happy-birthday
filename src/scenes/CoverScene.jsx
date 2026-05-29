@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
 import birthdayConfig from '../config/birthday.config'
+import FloatingSparkle from '../components/ui/FloatingSparkle'
 
 export default function CoverScene({ onOpen }) {
   return (
-    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/85 backdrop-blur-[2px] text-white">
+    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/90 text-white">
       <div className="container-custom text-center">
         <motion.p
           initial={{ opacity: 0 }}
@@ -35,11 +36,19 @@ export default function CoverScene({ onOpen }) {
           Happy Birthday
         </motion.h1>
 
+        <FloatingSparkle className="right-[32%] top-[42%]" />
+
         <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{
+            scale: 1.015,
+            y: -2,
+          }}
+          whileTap={{
+            scale: 0.985,
+            y: 0,
+          }}
           onClick={onOpen}
-          className="rounded-full border border-yellow-300 px-8 py-3 text-sm tracking-[0.2em] text-yellow-300 transition-all duration-300 hover:bg-yellow-300 hover:text-black"
+          className="rounded-full border border-yellow-300 px-8 py-3 text-sm tracking-[0.2em] text-yellow-300 transition-all duration-500 ease-out hover:bg-yellow-300 hover:text-black"
         >
           {birthdayConfig.ui.openButton}
         </motion.button>

@@ -48,9 +48,7 @@ export default function App() {
   const endingRef = useRef(null)
 
   const scrollToSection = (ref) => {
-    ref.current?.scrollIntoView({
-      behavior: 'smooth',
-    })
+    ref.current?.scrollIntoView()
   }
 
   const handleOpen = () => {

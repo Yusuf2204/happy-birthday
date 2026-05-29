@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 
 import birthdayConfig from '../config/birthday.config'
 import { calculateAge } from '../utils/calculateAge'
+import SceneDivider from '../components/ui/SceneDivider'
 
 export default function AgeScene({ show, onNext, ...props }) {
   if (!show) return null
@@ -11,7 +12,7 @@ export default function AgeScene({ show, onNext, ...props }) {
   )
 
   return (
-    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/85 backdrop-blur-[2px] text-white">
+    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/90 text-white">
       {/* Soft Glow */}
       <div className="absolute bottom-0 left-1/2 h-[250px] w-[250px] -translate-x-1/2 rounded-full bg-yellow-300/10 blur-3xl" />
 
@@ -27,11 +28,22 @@ export default function AgeScene({ show, onNext, ...props }) {
         </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{
+            opacity: 0,
+            scale: 0.8,
+          }}
+          whileInView={{
+            opacity: 1,
+            scale: 1,
+          }}
+          animate={{
+            scale: [1, 1.015, 1],
+          }}
           viewport={{ once: true }}
           transition={{
-            duration: 1,
+            duration: 8,
+            repeat: Infinity,
+            ease: 'easeInOut',
           }}
           className="heading-font text-8xl text-yellow-300 md:text-[10rem]"
         >
@@ -50,6 +62,8 @@ export default function AgeScene({ show, onNext, ...props }) {
         >
           years old ✨
         </motion.p>
+
+        <SceneDivider />
 
         <motion.p
           initial={{ opacity: 0 }}
@@ -73,7 +87,7 @@ export default function AgeScene({ show, onNext, ...props }) {
                 delay: 1.2,
             }}
             onClick={onNext}
-            className="mt-16 flex items-center justify-center gap-2 mx-auto text-sm tracking-[0.3em] text-yellow-300/70 transition hover:text-yellow-300"
+            className="mt-16 flex items-center justify-center gap-2 mx-auto text-sm tracking-[0.3em] text-yellow-300/70 transition-all duration-500 hover:-translate-y-[2px] hover:text-yellow-300 active:scale-[0.98]"
         >
         <motion.span
           animate={{

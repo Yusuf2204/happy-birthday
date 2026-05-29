@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 
 import birthdayConfig from '../config/birthday.config'
+import SceneDivider from '../components/ui/SceneDivider'
 
 export default function MessageScene({
   show,
@@ -15,7 +16,7 @@ export default function MessageScene({
       .map(text => text.trim())
 
   return (
-    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/85 backdrop-blur-[2px] text-white">
+    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/90 text-white">
       {/* Ambient Glow */}
       <motion.div
         animate={{
@@ -108,7 +109,7 @@ export default function MessageScene({
               1.8 + messages.length * 0.9,
           }}
           onClick={onNext}
-          className="mx-auto mt-20 md:mt-24 flex items-center justify-center gap-2 text-sm tracking-[0.3em] text-yellow-300/70 transition hover:text-yellow-300"
+          className="mx-auto mt-20 md:mt-24 flex items-center justify-center gap-2 text-sm tracking-[0.3em] text-yellow-300/70 transition-all duration-500 hover:-translate-y-[2px] hover:text-yellow-300 active:scale-[0.98]"
         >
         <motion.span
           animate={{

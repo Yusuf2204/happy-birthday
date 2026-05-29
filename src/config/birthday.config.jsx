@@ -68,7 +68,7 @@ const birthdayConfig = {
   quote: {
     enabled: true,
 
-    source: 'Mazmur 20:5 TB',
+    source: 'Mazmur 20:5',
 
     content: `
         Kiranya diberikan-Nya kepadamu apa yang kaukehendaki dan dijadikan-Nya berhasil apa yang kaurancangkan.

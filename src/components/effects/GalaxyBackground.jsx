@@ -1,14 +1,19 @@
 import { motion } from 'framer-motion'
 
 const stars = Array.from(
-  { length: 45 },
+  { length: 18 },
   (_, i) => ({
     id: i,
     left: `${Math.random() * 100}%`,
     top: `${Math.random() * 100}%`,
-    size: Math.random() * 3 + 1,
-    duration: Math.random() * 5 + 4,
-    delay: Math.random() * 5,
+    size: Math.random() * 2 + 1.5,
+    duration:
+      Math.random() * 8 + 10,
+    delay: Math.random() * 6,
+    moveX:
+      Math.random() * 12 - 6,
+    moveY:
+      Math.random() * 12 - 6,
   })
 )
 
@@ -18,52 +23,59 @@ export default function GalaxyBackground() {
       {/* Main Ambient Glow */}
       <motion.div
         animate={{
-          scale: [1, 1.08, 1],
-          opacity: [0.22, 0.35, 0.22],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="absolute left-1/2 top-1/3 h-[350px] w-[350px] -translate-x-1/2 rounded-full bg-yellow-300/15 blur-[120px]"
-      />
-
-      {/* Top Glow */}
-      <motion.div
-        animate={{
-          x: [-20, 20, -20],
-          opacity: [0.1, 0.18, 0.1],
+          scale: [1, 1.04, 1],
+          opacity: [0.12, 0.18, 0.12],
         }}
         transition={{
           duration: 14,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute right-0 top-0 h-[240px] w-[240px] rounded-full bg-indigo-500/15 blur-[100px]"
+        className="
+          absolute
+          left-1/2
+          top-1/3
+          h-[320px]
+          w-[320px]
+          -translate-x-1/2
+          rounded-full
+          bg-yellow-300/10
+          blur-[120px]
+        "
       />
 
-      {/* Bottom Glow */}
+      {/* Top Accent Glow */}
       <motion.div
         animate={{
-          x: [20, -20, 20],
-          opacity: [0.08, 0.15, 0.08],
+          x: [-10, 10, -10],
+          opacity: [0.05, 0.08, 0.05],
         }}
         transition={{
-          duration: 16,
+          duration: 18,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute bottom-0 left-0 h-[220px] w-[220px] rounded-full bg-yellow-300/15 blur-[100px]"
+        className="
+          absolute
+          right-0
+          top-0
+          h-[220px]
+          w-[220px]
+          rounded-full
+          bg-indigo-500/10
+          blur-[100px]
+        "
       />
 
-      {/* Tiny Stars */}
+      {/* Floating Stars */}
       {stars.map((star) => (
         <motion.span
           key={star.id}
           animate={{
-            opacity: [0.15, 0.8, 0.15],
-            scale: [1, 1.3, 1],
+            opacity: [0.08, 0.22, 0.08],
+            x: [0, star.moveX, 0],
+            y: [0, star.moveY, 0],
+            scale: [1, 1.15, 1],
           }}
           transition={{
             duration: star.duration,

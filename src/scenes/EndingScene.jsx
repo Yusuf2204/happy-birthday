@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 
 import birthdayConfig from '../config/birthday.config'
+import FloatingSparkle from '../components/ui/FloatingSparkle'
 
 export default function EndingScene({ show }) {
   if (!show) return null
@@ -34,12 +35,32 @@ export default function EndingScene({ show }) {
           }}
         >
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{
+              opacity: 0,
+              y: 30,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            animate={{
+              scale: [1, 1.01, 1],
+            }}
             viewport={{ once: true }}
             transition={{
-              duration: 1.2,
-              delay: 0.3,
+              opacity: {
+                duration: 1.2,
+                delay: 0.3,
+              },
+              y: {
+                duration: 1.2,
+                delay: 0.3,
+              },
+              scale: {
+                duration: 9,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              },
             }}
             className="heading-font text-4xl leading-relaxed md:text-6xl"
           >
@@ -80,6 +101,9 @@ export default function EndingScene({ show }) {
         >
           Wishing you gentle days ahead ✨
         </motion.p>
+
+        <FloatingSparkle className="left-[68%] top-[31%]" />
+        <FloatingSparkle className="left-[30%] top-[40%]" />
       </div>
     </section>
   )
