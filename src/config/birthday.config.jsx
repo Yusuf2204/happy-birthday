@@ -68,12 +68,17 @@ const birthdayConfig = {
   quote: {
     enabled: true,
 
-    source: 'Mazmur 20:5',
+    source: 'Mazmur 20:5 TB',
 
     content: `
-        Kiranya diberikan-Nya kepadamu apa yang kaukehendaki dan dijadikan-Nya berhasil apa yang kaurancangkan.
+      Kiranya diberikan-Nya kepadamu
+      apa yang kaukehendaki dan
+      dijadikan-Nya berhasil
+      apa yang kaurancangkan.
     `,
- },
+
+    url: 'https://www.bible.com/id/bible/306/PSA.20.5.TB',
+  },
 }
 
 export default birthdayConfig

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 import birthdayConfig from '../config/birthday.config'
@@ -15,8 +16,20 @@ export default function MessageScene({
       .split(/\n\s*\n/)
       .map(text => text.trim())
 
+  const [showPrompt, setShowPrompt] = useState(false)
+
+  useEffect(() => {
+    if (!show) return
+
+    const timer = setTimeout(() => {
+      setShowPrompt(true)
+    }, 6500)
+
+    return () => clearTimeout(timer)
+  }, [show])
+
   return (
-    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/90 text-white">
+    <section className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#050816]/90 py-12 text-white">
       {/* Ambient Glow */}
       <motion.div
         animate={{
@@ -97,35 +110,86 @@ export default function MessageScene({
             )
           })}
         </div>
-
-        {/* Continue */}
-        <motion.button
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 1,
-            delay:
-              1.8 + messages.length * 0.9,
-          }}
-          onClick={onNext}
-          className="mx-auto mt-20 md:mt-24 flex items-center justify-center gap-2 text-sm tracking-[0.3em] text-yellow-300/70 transition-all duration-500 hover:-translate-y-[2px] hover:text-yellow-300 active:scale-[0.98]"
-        >
-        <motion.span
-          animate={{
-            y: [0, 4, 0],
-          }}
-          transition={{
-            duration: 1.8,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        >
-          ↓
-        </motion.span>
-          <span>One Last Thing</span>
-        </motion.button>
       </div>
+
+      {/* Gentle Ending Invitation */}
+      {showPrompt && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="
+            absolute
+            inset-0
+            z-50
+            flex
+            items-center
+            justify-center
+            bg-black/40
+            backdrop-blur-[3px]
+          "
+        >
+          <motion.div
+            initial={{
+              opacity: 0,
+              scale: 0.95,
+              y: 12,
+            }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.8,
+              ease: 'easeOut',
+            }}
+            className="
+              flex
+              flex-col
+              items-center
+              text-center
+            "
+          >
+            <motion.div
+              animate={{
+                y: [0, -4, 0],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="text-yellow-300/70"
+            >
+              ✦
+            </motion.div>
+
+            <p className="mt-5 text-[11px] uppercase tracking-[0.35em] text-yellow-300/70">
+              one last thing
+            </p>
+
+            <motion.button
+              onClick={() => {
+                setShowPrompt(false)
+                onNext()
+              }}
+              whileTap={{
+                scale: 0.98,
+              }}
+              className="
+                mt-6
+                text-sm
+                text-slate-300
+                transition
+                hover:text-white
+              "
+            >
+              continue
+            </motion.button>
+          </motion.div>
+        </motion.div>
+      )}
     </section>
   )
 }
