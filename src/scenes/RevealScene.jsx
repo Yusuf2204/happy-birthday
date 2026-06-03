@@ -58,14 +58,14 @@ export default function RevealScene({
         "
       />
 
-      <div className="container-custom relative z-20 text-center">
+      <div className="container-custom relative z-20 text-center -translate-y-4 md:translate-y-0">
         {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="mb-5 text-sm uppercase tracking-[0.4em] text-yellow-300"
+          className="mb-5 text-[12px] uppercase tracking-[0.28em] sm:text-sm sm:tracking-[0.4em] text-yellow-300"
         >
           Today is your special day ✨
         </motion.p>
@@ -79,7 +79,7 @@ export default function RevealScene({
             duration: 1.2,
             delay: 0.2,
           }}
-          className="heading-font text-4xl leading-tight md:text-6xl"
+          className="heading-font text-5xl leading-tight sm:text-6xl md:text-6xl"
         >
           Happy Birthday
         </motion.h1>
@@ -107,7 +107,7 @@ export default function RevealScene({
               ease: 'easeInOut',
             },
           }}
-          className="heading-font mt-4 text-5xl text-yellow-300 md:text-7xl"
+          className="heading-font mt-4 text-6xl text-yellow-300 sm:text-7xl md:text-7xl"
         >
           {birthdayConfig.person.name} ✨
         </motion.h2>
@@ -124,7 +124,7 @@ export default function RevealScene({
             duration: 1.2,
             delay: 1.4,
           }}
-          className="mx-auto mt-8 max-w-md text-sm leading-relaxed text-slate-300 md:text-base"
+          className="mx-auto mt-8 max-w-md text-[15px] leading-relaxed text-slate-300 md:text-base"
         >
           May happiness, peace, and beautiful moments
           always surround you.
@@ -140,7 +140,7 @@ export default function RevealScene({
             delay: 2.2,
           }}
           onClick={onNext}
-          className="mx-auto mt-16 flex items-center justify-center gap-2 text-sm tracking-[0.3em] text-yellow-300/70 transition-all duration-500 hover:-translate-y-[2px] hover:text-yellow-300 active:scale-[0.98]"
+          className="mx-auto mt-12 md:mt-16 flex items-center justify-center gap-2 text-sm tracking-[0.3em] text-yellow-300/70 transition-all duration-500 hover:-translate-y-[2px] hover:text-yellow-300 active:scale-[0.98]"
         >
         <motion.span
           animate={{

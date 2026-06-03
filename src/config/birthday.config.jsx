@@ -7,7 +7,7 @@ const birthdayConfig = {
   person: {
     name: 'Rahayu',
     nickname: 'puput',
-    birthDate: '2000-12-25',
+    birthDate: '2001-12-25',
   },
 
   message: {
