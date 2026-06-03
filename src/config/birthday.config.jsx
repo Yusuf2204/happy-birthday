@@ -57,7 +57,7 @@ const birthdayConfig = {
     enabled: true,
     autoplay: false,
     volume: 0.5,
-    file: '/music/happy.mp3',
+    file: `${import.meta.env.BASE_URL}music/happy.mp3`
   },
 
   ui: {

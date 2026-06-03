@@ -1,19 +1,146 @@
-# happy-birthday
-for someone special to me
+# ✨ Happy Birthday Website
 
-# React + Vite
+A minimalist and elegant birthday website built with **React + Vite**, designed to feel warm, personal, and intentional.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Created as a small digital experience for someone special — focusing on simplicity, emotional pacing, subtle animation, and mobile-first presentation.
 
-Currently, two official plugins are available:
+## 🌙 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* ✨ Minimal & elegant visual design
+* 🌌 Soft galaxy / starry atmosphere
+* 🎵 Background music with toggle control
+* 📱 Mobile-first responsive experience
+* ♑ Hidden zodiac constellation detail
+* 💫 Subtle micro-animations & sparkle accents
+* 💌 Personalized message flow
+* 🌙 Smooth scene transition experience
+* 🚀 Auto deploy with GitHub Pages
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠 Tech Stack
 
-## Expanding the ESLint configuration
+* **React**
+* **Vite**
+* **Framer Motion**
+* **Tailwind CSS**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 📂 Project Structure
+
+```txt
+├── public
+│   ├── music
+│   │   └── happy.mp3
+│   ├── favicon.svg
+│   └── icons.svg
+│
+├── src
+│   ├── components
+│   │   ├── effects
+│   │   │   └── GalaxyBackground.jsx
+│   │   └── ui
+│   │       ├── CapricornConstellation.jsx
+│   │       ├── FloatingSparkle.jsx
+│   │       ├── MusicToggle.jsx
+│   │       └── SceneDivider.jsx
+│   │
+│   ├── config
+│   │   └── birthday.config.jsx
+│   │
+│   ├── hooks
+│   │   └── useBackgroundMusic.js
+│   │
+│   ├── scenes
+│   │   ├── CoverScene.jsx
+│   │   ├── RevealScene.jsx
+│   │   ├── AgeScene.jsx
+│   │   ├── MessageScene.jsx
+│   │   └── EndingScene.jsx
+│   │
+│   ├── utils
+│   │   ├── calculateAge.js
+│   │   └── formatDate.js
+│   │
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+│
+├── .github
+│   └── workflows
+│       └── deploy.yml
+│
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## ⚙️ Configuration
+
+Most personalized content can be edited inside:
+
+```txt
+src/config/birthday.config.jsx
+```
+
+You can customize:
+
+* Name
+* Birthday date
+* Personalized message
+* Music
+* Ending text
+* Quote / verse
+* Theme settings
+
+---
+
+## 🚀 Local Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview production build:
+
+```bash
+npm run preview
+```
+
+---
+
+## 🌍 Deployment
+
+This project is configured for **GitHub Pages** deployment using **GitHub Actions**.
+
+Every push to:
+
+```txt
+main
+```
+
+will automatically trigger deployment.
+
+---
+
+## 📄 License
+
+This project is open for personal inspiration and learning.
+Please do not reuse personalized content without permission.
