@@ -1,21 +1,12 @@
-import { motion } from 'framer-motion'
+import { memo } from 'react'
 
-export default function FloatingSparkle({
+const FloatingSparkle = memo(function FloatingSparkle({
   className = '',
 }) {
   return (
-    <motion.span
-      animate={{
-        y: [0, -4, 0],
-        opacity: [0.2, 0.5, 0.2],
-        rotate: [0, 8, 0],
-      }}
-      transition={{
-        duration: 5,
-        repeat: Infinity,
-        ease: 'easeInOut',
-      }}
+    <span
       className={`
+        gpu-layer
         absolute
         text-yellow-300/40
         text-sm
@@ -23,8 +14,13 @@ export default function FloatingSparkle({
         select-none
         ${className}
       `}
+      style={{
+        animation: 'sparkle-float 5s ease-in-out infinite',
+      }}
     >
       ✦
-    </motion.span>
+    </span>
   )
-}
+})
+
+export default FloatingSparkle

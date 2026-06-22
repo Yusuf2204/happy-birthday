@@ -8,4 +8,15 @@ export default defineConfig({
     tailwindcss(),
   ],
   base: '/happy-birthday/',
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/framer-motion')) {
+            return 'vendor-framer'
+          }
+        },
+      },
+    },
+  },
 })

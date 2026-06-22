@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { memo } from 'react'
 
 const stars = [
   [45, 120],
@@ -11,9 +11,9 @@ const stars = [
   [95, 170],
 ]
 
-export default function CapricornConstellation() {
+const CapricornConstellation = memo(function CapricornConstellation() {
   return (
-    <motion.svg
+    <svg
       viewBox="0 0 240 240"
       className="
         absolute
@@ -26,14 +26,8 @@ export default function CapricornConstellation() {
         -translate-y-1/2
         text-yellow-300/30
       "
-      animate={{
-        opacity: [0.2, 0.3, 0.2],
-        y: [0, -2, 0],
-      }}
-      transition={{
-        duration: 8,
-        repeat: Infinity,
-        ease: 'easeInOut',
+      style={{
+        animation: 'constellation-pulse 8s ease-in-out infinite',
       }}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -66,6 +60,8 @@ export default function CapricornConstellation() {
           fill="currentColor"
         />
       ))}
-    </motion.svg>
+    </svg>
   )
-}
+})
+
+export default CapricornConstellation

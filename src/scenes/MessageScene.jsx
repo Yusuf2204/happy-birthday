@@ -1,37 +1,31 @@
-import { useEffect, useState } from 'react'
+import { memo, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 
 import birthdayConfig from '../config/birthday.config'
-import SceneDivider from '../components/ui/SceneDivider'
 
-export default function MessageScene({
+const MessageScene = memo(function MessageScene({
   show,
   onNext,
 }) {
-  if (!show) return null
-
-  const messages =
-    birthdayConfig.message.content
-      .trim()
-      .split(/\n\s*\n/)
-      .map(text => text.trim())
+  const messages = useMemo(
+    () =>
+      birthdayConfig.message.content
+        .trim()
+        .split(/\n\s*\n/)
+        .map(text => text.trim()),
+    []
+  )
 
   const [showPrompt, setShowPrompt] = useState(false)
 
+  if (!show) return null
+
   return (
     <section className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#050816]/90 py-12 text-white">
-      {/* Ambient Glow */}
-      <motion.div
-        animate={{
-          scale: [1, 1.08, 1],
-          opacity: [0.15, 0.3, 0.15],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="absolute right-0 top-0 h-[280px] w-[280px] rounded-full bg-yellow-300/5 blur-3xl"
+      {/* Ambient Glow — CSS animated gradient */}
+      <div
+        className="gpu-layer absolute right-0 top-0 h-[280px] w-[280px] glow-message"
+        style={{ animation: 'glow-breathe 10s ease-in-out infinite' }}
       />
 
       <div className="container-custom relative z-20 -translate-y-3 md:translate-y-0">
@@ -64,11 +58,11 @@ export default function MessageScene({
         <div className="mx-auto w-full max-w-2xl space-y-7 text-left">
           {messages.map((line, index) => {
             const isLast =
-              line.trim() === 'You did well.'
+              line === 'You did well.'
 
             return (
               <motion.p
-                key={index}
+                key={`msg-${index}-${line.slice(0, 12)}`}
                 initial={{
                   opacity: 0,
                   y: 20,
@@ -151,20 +145,13 @@ export default function MessageScene({
               px-8
             "
           >
-            {/* Floating Sparkle */}
-            <motion.div
-              animate={{
-                y: [0, -4, 0],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="text-2xl text-yellow-300/75"
+            {/* Floating Sparkle — CSS animated */}
+            <div
+              className="gpu-layer text-2xl text-yellow-300/75"
+              style={{ animation: 'float-gentle 5s ease-in-out infinite' }}
             >
               ✦
-            </motion.div>
+            </div>
 
             {/* Subtitle */}
             <motion.p
@@ -233,4 +220,6 @@ export default function MessageScene({
       )}
     </section>
   )
-}
+})
+
+export default MessageScene

@@ -1,20 +1,24 @@
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
+  lazy,
+  Suspense,
 } from 'react'
 
 import birthdayConfig from './config/birthday.config'
 
 import GalaxyBackground from './components/effects/GalaxyBackground'
 import useBackgroundMusic from './hooks/useBackgroundMusic'
-import MusicToggle from './components/ui/MusicToggle'
-
 import CoverScene from './scenes/CoverScene'
-import RevealScene from './scenes/RevealScene'
-import AgeScene from './scenes/AgeScene'
-import MessageScene from './scenes/MessageScene'
-import EndingScene from './scenes/EndingScene'
+
+// Lazy-loaded — only needed after user opens the card
+const MusicToggle = lazy(() => import('./components/ui/MusicToggle'))
+const RevealScene = lazy(() => import('./scenes/RevealScene'))
+const AgeScene = lazy(() => import('./scenes/AgeScene'))
+const MessageScene = lazy(() => import('./scenes/MessageScene'))
+const EndingScene = lazy(() => import('./scenes/EndingScene'))
 
 export default function App() {
   const [opened, setOpened] = useState(false)
@@ -47,11 +51,11 @@ export default function App() {
   const messageRef = useRef(null)
   const endingRef = useRef(null)
 
-  const scrollToSection = (ref) => {
+  const scrollToSection = useCallback((ref) => {
     ref.current?.scrollIntoView()
-  }
+  }, [])
 
-  const handleOpen = () => {
+  const handleOpen = useCallback(() => {
     setOpened(true)
 
     playMusic()
@@ -59,44 +63,49 @@ export default function App() {
     requestAnimationFrame(() => {
       scrollToSection(revealRef)
     })
-  }
+  }, [playMusic, scrollToSection])
 
   return (
     <main className="relative z-10">
       <GalaxyBackground />
 
       {opened && (
-        <MusicToggle
-          isMuted={isMuted}
-          onToggle={toggleMute}
-        />
+        <Suspense fallback={null}>
+          <MusicToggle
+            isMuted={isMuted}
+            onToggle={toggleMute}
+          />
+        </Suspense>
       )}
 
       <CoverScene onOpen={handleOpen} />
 
-      <div ref={revealRef}>
-        <RevealScene
-          show={opened}
-          onNext={() => scrollToSection(ageRef)}
-        />
-      </div>
+      <Suspense fallback={null}>
+        <div ref={revealRef}>
+          <RevealScene
+            show={opened}
+            onNext={() => scrollToSection(ageRef)}
+          />
+        </div>
 
-      <div ref={ageRef}>
-        <AgeScene 
-          show={opened} 
-          onNext={() => scrollToSection(messageRef)} />
-      </div>
+        <div ref={ageRef}>
+          <AgeScene
+            show={opened}
+            onNext={() => scrollToSection(messageRef)}
+          />
+        </div>
 
-      <div ref={messageRef}>
-        <MessageScene
-          show={opened}
-          onNext={() => scrollToSection(endingRef)}
-        />
-      </div>
+        <div ref={messageRef}>
+          <MessageScene
+            show={opened}
+            onNext={() => scrollToSection(endingRef)}
+          />
+        </div>
 
-      <div ref={endingRef}>
-        <EndingScene show={opened} />
-      </div>
+        <div ref={endingRef}>
+          <EndingScene show={opened} />
+        </div>
+      </Suspense>
     </main>
   )
 }

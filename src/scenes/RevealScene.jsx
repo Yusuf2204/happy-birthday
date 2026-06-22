@@ -1,8 +1,9 @@
+import { memo } from 'react'
 import { motion } from 'framer-motion'
 import birthdayConfig from '../config/birthday.config'
 import FloatingSparkle from '../components/ui/FloatingSparkle'
 
-export default function RevealScene({
+const RevealScene = memo(function RevealScene({
   show,
   onNext,
 }) {
@@ -10,52 +11,16 @@ export default function RevealScene({
 
   return (
     <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/90 text-white">
-      {/* Warm Ambient Glow */}
-      <motion.div
-        animate={{
-          scale: [1, 1.05, 1],
-          opacity: [0.08, 0.14, 0.08],
-        }}
-        transition={{
-          duration: 14,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="
-          absolute
-          left-1/2
-          top-[42%]
-          h-[260px]
-          w-[260px]
-          -translate-x-1/2
-          -translate-y-1/2
-          rounded-full
-          bg-yellow-300/10
-          blur-[90px]
-        "
+      {/* Warm Ambient Glow — CSS animated, gradient-based */}
+      <div
+        className="gpu-layer absolute left-1/2 top-[42%] h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 glow-soft"
+        style={{ animation: 'glow-breathe 14s ease-in-out infinite' }}
       />
 
       {/* Soft Galaxy Accent */}
-      <motion.div
-        animate={{
-          x: [-10, 10, -10],
-          opacity: [0.03, 0.06, 0.03],
-        }}
-        transition={{
-          duration: 18,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="
-          absolute
-          right-[8%]
-          top-[18%]
-          h-[180px]
-          w-[180px]
-          rounded-full
-          bg-indigo-400/10
-          blur-[100px]
-        "
+      <div
+        className="gpu-layer absolute right-[8%] top-[18%] h-[180px] w-[180px] glow-indigo"
+        style={{ animation: 'glow-drift 18s ease-in-out infinite' }}
       />
 
       <div className="container-custom relative z-20 text-center -translate-y-4 md:translate-y-0">
@@ -88,26 +53,15 @@ export default function RevealScene({
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          animate={{
-            scale: [1, 1.01, 1],
-          }}
           viewport={{ once: true }}
           transition={{
-            opacity: {
-              duration: 1.2,
-              delay: 0.8,
-            },
-            y: {
-              duration: 1.2,
-              delay: 0.8,
-            },
-            scale: {
-              duration: 8,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            },
+            duration: 1.2,
+            delay: 0.8,
           }}
-          className="heading-font mt-4 text-6xl text-yellow-300 sm:text-7xl md:text-7xl"
+          className="heading-font mt-4 text-6xl text-yellow-300 sm:text-7xl md:text-7xl gpu-layer"
+          style={{
+            animation: 'pulse-subtle-sm 8s 2s ease-in-out infinite',
+          }}
         >
           {birthdayConfig.person.name} ✨
         </motion.h2>
@@ -131,32 +85,29 @@ export default function RevealScene({
         </motion.p>
 
         {/* Continue */}
-        <motion.button
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{
-            duration: 1,
-            delay: 2.2,
-          }}
-          onClick={onNext}
-          className="mx-auto mt-12 md:mt-16 flex items-center justify-center gap-2 text-sm tracking-[0.3em] text-yellow-300/70 transition-all duration-500 hover:-translate-y-[2px] hover:text-yellow-300 active:scale-[0.98]"
+          transition={{ duration: 1, delay: 2.2 }}
+          className="mx-auto mt-12 md:mt-16"
         >
-        <motion.span
-          animate={{
-            y: [0, 4, 0],
-          }}
-          transition={{
-            duration: 1.8,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        >
-          ↓
-        </motion.span>
-          <span>A little more</span>
-        </motion.button>
+          <button
+            onClick={onNext}
+            className="flex items-center justify-center gap-2 mx-auto text-sm tracking-[0.3em] text-yellow-300/70 transition-all duration-500 hover:-translate-y-[2px] hover:text-yellow-300 active:scale-[0.98]"
+          >
+            <span
+              className="gpu-layer inline-block"
+              style={{ animation: 'bounce-arrow 1.8s ease-in-out infinite' }}
+            >
+              ↓
+            </span>
+            <span>A little more</span>
+          </button>
+        </motion.div>
       </div>
     </section>
   )
-}
+})
+
+export default RevealScene

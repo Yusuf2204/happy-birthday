@@ -37,12 +37,6 @@ const birthdayConfig = {
     primaryColor: '#ffd700',
   },
 
-  effects: {
-    stars: true,
-    glow: true,
-    confetti: true,
-  },
-
   animation: {
     duration: {
       hover: 0.3,

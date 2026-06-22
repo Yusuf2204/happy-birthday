@@ -1,6 +1,7 @@
+import { memo } from 'react'
 import { motion } from 'framer-motion'
 
-export default function MusicToggle({
+const MusicToggle = memo(function MusicToggle({
   isMuted,
   onToggle,
 }) {
@@ -68,4 +69,6 @@ export default function MusicToggle({
       </motion.span>
     </motion.button>
   )
-}
+})
+
+export default MusicToggle

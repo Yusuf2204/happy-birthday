@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import birthdayConfig from '../config/birthday.config'
 
@@ -26,9 +26,10 @@ export default function useBackgroundMusic() {
       audio.pause()
       audio.currentTime = 0
     }
+    // Run once on mount — config values are static
   }, [])
 
-  const playMusic = async () => {
+  const playMusic = useCallback(async () => {
     try {
       const audio = audioRef.current
 
@@ -60,16 +61,16 @@ export default function useBackgroundMusic() {
         error
       )
     }
-  }
+  }, [])
 
-  const toggleMute = () => {
+  const toggleMute = useCallback(() => {
     if (!audioRef.current) return
 
     const nextMuted = !isMuted
 
     audioRef.current.muted = nextMuted
     setIsMuted(nextMuted)
-  }
+  }, [isMuted])
 
   return {
     playMusic,

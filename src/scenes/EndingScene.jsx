@@ -1,15 +1,16 @@
+import { memo } from 'react'
 import { motion } from 'framer-motion'
 
 import birthdayConfig from '../config/birthday.config'
 import FloatingSparkle from '../components/ui/FloatingSparkle'
 
-export default function EndingScene({ show }) {
+const EndingScene = memo(function EndingScene({ show }) {
   if (!show) return null
 
   return (
-    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/85 pb-10 text-white backdrop-blur-[2px]">
-      {/* Glow Background */}
-      <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-300/10 blur-3xl" />
+    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/85 pb-10 text-white">
+      {/* Glow Background — gradient based */}
+      <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 glow-soft" />
 
       <div className="container-custom relative z-20 text-center -translate-y-3 md:translate-y-0">
         <motion.p
@@ -24,15 +25,9 @@ export default function EndingScene({ show }) {
           Before you go ✨
         </motion.p>
 
-        <motion.div
-          animate={{
-            y: [0, -4, 0],
-          }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
+        <div
+          className="gpu-layer"
+          style={{ animation: 'float-gentle 6s ease-in-out infinite' }}
         >
           <motion.h1
             initial={{
@@ -43,30 +38,19 @@ export default function EndingScene({ show }) {
               opacity: 1,
               y: 0,
             }}
-            animate={{
-              scale: [1, 1.01, 1],
-            }}
             viewport={{ once: true }}
             transition={{
-              opacity: {
-                duration: 1.2,
-                delay: 0.3,
-              },
-              y: {
-                duration: 1.2,
-                delay: 0.3,
-              },
-              scale: {
-                duration: 9,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              },
+              duration: 1.2,
+              delay: 0.3,
             }}
-            className="heading-font text-5xl leading-relaxed sm:text-6xl md:text-6xl"
+            className="heading-font text-5xl leading-relaxed sm:text-6xl md:text-6xl gpu-layer"
+            style={{
+              animation: 'pulse-subtle-sm 9s 1.5s ease-in-out infinite',
+            }}
           >
             {birthdayConfig.ui.endingText}
           </motion.h1>
-        </motion.div>
+        </div>
 
         {birthdayConfig.quote?.enabled && (
         <motion.div
@@ -74,17 +58,17 @@ export default function EndingScene({ show }) {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{
-            duration: 1,
-            delay: 1,
+              duration: 1,
+              delay: 1,
             }}
             className="mx-auto mt-10 md:mt-12 max-w-xl"
         >
             <p className="mb-4 text-[11px] sm:text-xs uppercase tracking-[0.3em] text-yellow-300/70">
-            {birthdayConfig.quote.source}
+              {birthdayConfig.quote.source}
             </p>
 
             <p className="text-[15px] leading-[2.1] text-slate-500 italic md:text-base">
-            “{birthdayConfig.quote.content.trim()}”
+              &ldquo;{birthdayConfig.quote.content.trim()}&rdquo;
             </p>
         </motion.div>
         )}
@@ -107,4 +91,6 @@ export default function EndingScene({ show }) {
       </div>
     </section>
   )
-}
+})
+
+export default EndingScene

@@ -2,6 +2,8 @@
 
 @import "tailwindcss";
 
+/* ── Base ────────────────────────────────────────────── */
+
 html,
 body,
 #root {
@@ -25,6 +27,7 @@ body {
   font-family: 'Poppins', sans-serif;
 
   overflow-x: clip;
+  overscroll-behavior: none;
 
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -65,6 +68,201 @@ section {
     padding-right: 2rem;
   }
 }
+
+/* ── GPU compositor hints ────────────────────────────── */
+
+.gpu-layer {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ── Soft glow (radial-gradient — replaces expensive blur) ─ */
+
+.glow-soft {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 215, 0, 0.12) 0%,
+    rgba(255, 215, 0, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.glow-indigo {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(99, 102, 241, 0.1) 0%,
+    rgba(99, 102, 241, 0.03) 40%,
+    transparent 70%
+  );
+}
+
+.glow-message {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 215, 0, 0.08) 0%,
+    rgba(255, 215, 0, 0.02) 45%,
+    transparent 70%
+  );
+}
+
+/* ── Keyframes ───────────────────────────────────────── */
+
+/* Fade up entrance (one-shot) */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Floating stars */
+@keyframes star-float {
+  0%, 100% {
+    opacity: 0.08;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.22;
+    transform: translate(var(--star-mx), var(--star-my)) scale(1.15);
+  }
+}
+
+/* Ambient glow breathe */
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.12;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.18;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes glow-drift {
+  0%, 100% {
+    opacity: 0.05;
+    transform: translateX(-10px);
+  }
+  50% {
+    opacity: 0.08;
+    transform: translateX(10px);
+  }
+}
+
+/* Sparkle */
+@keyframes sparkle-float {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-4px) rotate(8deg);
+  }
+}
+
+/* Subtle scale pulse (headings, age) */
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+@keyframes pulse-subtle-sm {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.01);
+  }
+}
+
+/* Gentle float up-down */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes float-gentle-sm {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Bounce arrow */
+@keyframes bounce-arrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Constellation pulse */
+@keyframes constellation-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) translateY(-2px);
+  }
+}
+
+/* Overlay fade in */
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Mobile: reduce blur where possible ──────────────── */
+
+@media (max-width: 767px) {
+  .blur-reduce-mobile {
+    filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   * {
