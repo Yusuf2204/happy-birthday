@@ -25,7 +25,7 @@ Created as a small digital experience for someone special — focusing on simpli
 * **Framer Motion**
 * **Tailwind CSS**
 
----
+----
 
 ## 📂 Project Structure
 
