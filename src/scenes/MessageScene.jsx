@@ -1,7 +1,10 @@
-import { memo, useMemo, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 
 import birthdayConfig from '../config/birthday.config'
+
+const TYPING_SPEED = 38
+const PAUSE_BETWEEN_PARAGRAPHS = 520
 
 const MessageScene = memo(function MessageScene({
   show,
@@ -16,7 +19,75 @@ const MessageScene = memo(function MessageScene({
     []
   )
 
+  const [typedParagraphs, setTypedParagraphs] = useState([])
+  const [currentTyping, setCurrentTyping] = useState('')
+  const [currentParaIndex, setCurrentParaIndex] = useState(0)
   const [showPrompt, setShowPrompt] = useState(false)
+  const [allDone, setAllDone] = useState(false)
+  const intervalRef = useRef(null)
+  const charIndexRef = useRef(0)
+
+  // Reset state when show changes
+  useEffect(() => {
+    if (!show) {
+      setTypedParagraphs([])
+      setCurrentTyping('')
+      setCurrentParaIndex(0)
+      setShowPrompt(false)
+      setAllDone(false)
+      charIndexRef.current = 0
+    }
+  }, [show])
+
+  // Typewriter engine
+  useEffect(() => {
+    if (!show) return
+    if (currentParaIndex >= messages.length) {
+      // All paragraphs typed
+      const timer = setTimeout(() => setAllDone(true), 1200)
+      return () => clearTimeout(timer)
+    }
+
+    const currentMsg = messages[currentParaIndex]
+
+    // Small pause before starting next paragraph
+    const startDelay =
+      currentParaIndex === 0 ? 900 : PAUSE_BETWEEN_PARAGRAPHS
+
+    const timeout = setTimeout(() => {
+      charIndexRef.current = 0
+
+      intervalRef.current = setInterval(() => {
+        charIndexRef.current++
+        const chunk = currentMsg.slice(0, charIndexRef.current)
+        setCurrentTyping(chunk)
+
+        if (charIndexRef.current >= currentMsg.length) {
+          clearInterval(intervalRef.current)
+          intervalRef.current = null
+
+          // Paragraph done — move to completed and advance
+          setTypedParagraphs(prev => [...prev, currentMsg])
+          setCurrentTyping('')
+          setCurrentParaIndex(prev => prev + 1)
+        }
+      }, TYPING_SPEED)
+    }, startDelay)
+
+    return () => {
+      clearTimeout(timeout)
+      if (intervalRef.current) clearInterval(intervalRef.current)
+    }
+  }, [show, currentParaIndex, messages])
+
+  const handleOpenPrompt = useCallback(() => {
+    setShowPrompt(true)
+  }, [])
+
+  const handleClosePrompt = useCallback(() => {
+    setShowPrompt(false)
+    onNext()
+  }, [onNext])
 
   if (!show) return null
 
@@ -54,37 +125,17 @@ const MessageScene = memo(function MessageScene({
           {birthdayConfig.message.title}
         </motion.h2>
 
-        {/* Stagger Message */}
+        {/* Messages — typewriter style */}
         <div className="mx-auto w-full max-w-2xl space-y-7 text-left">
-          {messages.map((line, index) => {
-            const isLast =
-              line === 'You did well.'
-
+          {/* Completed paragraphs */}
+          {typedParagraphs.map((para, i) => {
+            const isLast = para === 'You did well.'
             return (
               <motion.p
-                key={`msg-${index}-${line.slice(0, 12)}`}
-                initial={{
-                  opacity: 0,
-                  y: 20,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: 1.2,
-                  delay: 0.8 + index * 0.9,
-                }}
-                onAnimationComplete={() => {
-                  if (isLast) {
-                    setTimeout(() => {
-                      setShowPrompt(true)
-                    }, 2500)
-                  }
-                }}
+                key={`done-${i}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5 }}
                 className={`
                   leading-[1.9]
                   text-[16px]
@@ -97,11 +148,56 @@ const MessageScene = memo(function MessageScene({
                   }
                 `}
               >
-                {line}
+                {para}
               </motion.p>
             )
           })}
+
+          {/* Currently typing paragraph */}
+          {currentTyping && (
+            <p
+              className="leading-[1.9] text-[16px] sm:text-[17px] md:text-lg text-slate-300"
+            >
+              {currentTyping}
+              <span
+                className="ml-0.5 inline-block w-[2px] h-[1.1em] bg-yellow-300/60 align-text-bottom"
+                style={{ animation: 'cursor-blink 0.7s step-end infinite' }}
+              />
+            </p>
+          )}
+
+          {/* Pending paragraphs (not started yet) — hidden */}
+          {currentParaIndex < messages.length &&
+            currentParaIndex + 1 < messages.length &&
+            messages.slice(currentParaIndex + 1).map((_, i) => (
+              <p key={`pending-${i}`} className="invisible leading-[1.9]">
+                &nbsp;
+              </p>
+            ))}
         </div>
+
+        {/* Navigation Button — appears after all messages shown */}
+        {allDone && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1 }}
+            className="mt-12 md:mt-16 text-center"
+          >
+            <button
+              onClick={handleOpenPrompt}
+              className="flex items-center justify-center gap-2 mx-auto text-sm tracking-[0.3em] text-yellow-300/70 transition-all duration-500 hover:-translate-y-[2px] hover:text-yellow-300 active:scale-[0.98]"
+            >
+              <span
+                className="gpu-layer inline-block"
+                style={{ animation: 'bounce-arrow 1.8s ease-in-out infinite' }}
+              >
+                ↓
+              </span>
+              <span>One last thing</span>
+            </button>
+          </motion.div>
+        )}
       </div>
 
       {/* Gentle Ending Invitation */}
@@ -193,10 +289,7 @@ const MessageScene = memo(function MessageScene({
 
             {/* CTA */}
             <motion.button
-              onClick={() => {
-                setShowPrompt(false)
-                onNext()
-              }}
+              onClick={handleClosePrompt}
               whileHover={{
                 y: -2,
               }}

@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 
 import birthdayConfig from '../config/birthday.config'
@@ -6,12 +6,66 @@ import { calculateAge } from '../utils/calculateAge'
 import SceneDivider from '../components/ui/SceneDivider'
 import CapricornConstellation from '../components/ui/CapricornConstellation'
 
-const AgeScene = memo(function AgeScene({ show, onNext }) {
-  if (!show) return null
+const COUNT_DURATION = 1800
 
-  const age = calculateAge(
-    birthdayConfig.person.birthDate
+function easeOutCubic(t) {
+  return 1 - Math.pow(1 - t, 3)
+}
+
+const AgeScene = memo(function AgeScene({ show, onNext }) {
+  const targetAge = calculateAge(birthdayConfig.person.birthDate)
+  const [displayAge, setDisplayAge] = useState(0)
+  const [counting, setCounting] = useState(false)
+  const rafRef = useRef(null)
+  const startRef = useRef(null)
+
+  // Pre-compute mini burst particles positions once
+  const miniBurst = useMemo(
+    () =>
+      Array.from({ length: 10 }, (_, i) => {
+        const angle = (i / 10) * 360
+        const rad = (angle * Math.PI) / 180
+        const dist = 30 + (i * 17) % 50
+        return {
+          id: i,
+          x: Math.cos(rad) * dist,
+          y: Math.sin(rad) * dist,
+        }
+      }),
+    []
   )
+
+  useEffect(() => {
+    if (!show) return
+
+    // Small delay before count starts
+    const entryTimer = setTimeout(() => {
+      setCounting(true)
+      startRef.current = performance.now()
+
+      const tick = (now) => {
+        const elapsed = now - startRef.current
+        const progress = Math.min(elapsed / COUNT_DURATION, 1)
+        const eased = easeOutCubic(progress)
+        const current = Math.round(eased * targetAge)
+
+        setDisplayAge(current)
+
+        if (progress < 1) {
+          rafRef.current = requestAnimationFrame(tick)
+        }
+      }
+
+      rafRef.current = requestAnimationFrame(tick)
+    }, 600)
+
+    return () => {
+      clearTimeout(entryTimer)
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    }
+  }, [show, targetAge])
+
+  if (!show) return null
 
   return (
     <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/90 text-white">
@@ -45,11 +99,23 @@ const AgeScene = memo(function AgeScene({ show, onNext }) {
             transition={{ duration: 1 }}
             className="heading-font text-[7rem] sm:text-[8rem] md:text-[10rem] text-yellow-300 gpu-layer"
             style={{
-              animation: 'pulse-subtle 8s 1s ease-in-out infinite',
+              animation: counting
+                ? 'none'
+                : 'pulse-subtle 8s 1s ease-in-out infinite',
             }}
           >
-            {age}
+            {displayAge}
           </motion.h1>
+
+          {/* Bounce indicator on count finish */}
+          {displayAge === targetAge && counting && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: [0, 1, 0.7, 0], scale: [0.6, 1.2, 0.9, 1] }}
+              transition={{ duration: 1.6, ease: 'easeOut' }}
+              className="pointer-events-none absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-300/30 gpu-will-change"
+            />
+          )}
         </div>
 
         <motion.p
@@ -64,6 +130,25 @@ const AgeScene = memo(function AgeScene({ show, onNext }) {
         >
           years old ✨
         </motion.p>
+
+        {/* Stardust mini burst — appears when count finishes */}
+        {displayAge === targetAge && counting && (
+          <div className="pointer-events-none absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2">
+            {miniBurst.map((p) => (
+              <span
+                key={p.id}
+                className="absolute rounded-full bg-yellow-300/60 gpu-layer gpu-will-change"
+                style={{
+                  width: '3px',
+                  height: '3px',
+                  '--pb-x': `${p.x}px`,
+                  '--pb-y': `${p.y}px`,
+                  animation: `particle-burst 1s ease-out ${p.id * 0.04}s forwards`,
+                }}
+              />
+            ))}
+          </div>
+        )}
 
         <div className="mt-4 md:mt-6">
           <SceneDivider />
