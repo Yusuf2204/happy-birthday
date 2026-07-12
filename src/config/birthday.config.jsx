@@ -15,18 +15,13 @@ const birthdayConfig = {
     content: `
       Selamat ulang tahun.
 
-      Semoga hidup bisa terasa sedikit lebih ringan untukmu.
-
       Semoga pelan-pelan,
       ada lebih banyak hari yang tenang,
       lebih banyak alasan untuk tersenyum,
-      dan lebih banyak hal baik datang
-      tanpa harus selalu kamu perjuangkan sendirian.
+      dan hal-hal baik yang datang untukmu.
 
-      Apa pun yang sedang atau pernah kamu lalui,
-      terima kasih sudah bertahan sampai hari ini.
-
-      Aku harap tahun ini memperlakukanmu dengan lebih baik.
+      Terima kasih sudah bertahan sampai hari ini.
+      Aku harap tahun ini lebih baik.
 
       You did well.
     `,

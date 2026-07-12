@@ -114,7 +114,7 @@ const MessageScene = memo(function MessageScene({
   if (!show) return null
 
   return (
-    <section ref={sectionRef} className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#050816]/90 pt-12 pb-20 text-white">
+    <section ref={sectionRef} className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#050816]/90 py-12 text-white">
       {/* Ambient Glow — CSS animated gradient */}
       <div
         className="gpu-layer absolute right-0 top-0 h-[280px] w-[280px] glow-message"
