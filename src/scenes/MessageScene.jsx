@@ -27,6 +27,7 @@ const MessageScene = memo(function MessageScene({
   const [allDone, setAllDone] = useState(false)
   const intervalRef = useRef(null)
   const charIndexRef = useRef(0)
+  const buttonRef = useRef(null)
 
   // Reset state when show changes
   useEffect(() => {
@@ -80,6 +81,15 @@ const MessageScene = memo(function MessageScene({
       if (intervalRef.current) clearInterval(intervalRef.current)
     }
   }, [show, currentParaIndex, messages])
+
+  // Auto-scroll to button once typing finishes
+  useEffect(() => {
+    if (!allDone) return
+    const timer = setTimeout(() => {
+      buttonRef.current?.scrollIntoView({ block: 'center' })
+    }, 400)
+    return () => clearTimeout(timer)
+  }, [allDone])
 
   const handleOpenPrompt = useCallback(() => {
     setShowPrompt(true)
@@ -180,6 +190,7 @@ const MessageScene = memo(function MessageScene({
         {/* Navigation Button — appears after all messages shown */}
         {allDone && (
           <motion.div
+            ref={buttonRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}
