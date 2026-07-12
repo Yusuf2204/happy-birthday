@@ -20,14 +20,34 @@ const MessageScene = memo(function MessageScene({
     []
   )
 
+  const [inView, setInView] = useState(false)
   const [typedParagraphs, setTypedParagraphs] = useState([])
   const [currentTyping, setCurrentTyping] = useState('')
   const [currentParaIndex, setCurrentParaIndex] = useState(0)
   const [showPrompt, setShowPrompt] = useState(false)
   const [allDone, setAllDone] = useState(false)
+  const sectionRef = useRef(null)
   const intervalRef = useRef(null)
   const charIndexRef = useRef(0)
   const buttonRef = useRef(null)
+
+  // Only start typewriter once section scrolls into view
+  useEffect(() => {
+    if (!show) return
+    const el = sectionRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.15 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [show])
 
   // Reset state when show changes
   useEffect(() => {
@@ -37,13 +57,14 @@ const MessageScene = memo(function MessageScene({
       setCurrentParaIndex(0)
       setShowPrompt(false)
       setAllDone(false)
+      setInView(false)
       charIndexRef.current = 0
     }
   }, [show])
 
-  // Typewriter engine
+  // Typewriter engine — gated behind inView
   useEffect(() => {
-    if (!show) return
+    if (!show || !inView) return
     if (currentParaIndex >= messages.length) {
       // All paragraphs typed
       const timer = setTimeout(() => setAllDone(true), 1200)
@@ -80,13 +101,13 @@ const MessageScene = memo(function MessageScene({
       clearTimeout(timeout)
       if (intervalRef.current) clearInterval(intervalRef.current)
     }
-  }, [show, currentParaIndex, messages])
+  }, [show, inView, currentParaIndex, messages])
 
   // Auto-scroll to button once typing finishes
   useEffect(() => {
     if (!allDone) return
     const timer = setTimeout(() => {
-      buttonRef.current?.scrollIntoView({ block: 'center' })
+      buttonRef.current?.scrollIntoView({ block: 'nearest' })
     }, 400)
     return () => clearTimeout(timer)
   }, [allDone])
@@ -103,7 +124,7 @@ const MessageScene = memo(function MessageScene({
   if (!show) return null
 
   return (
-    <section className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#050816]/90 py-12 text-white">
+    <section ref={sectionRef} className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#050816]/90 py-12 text-white">
       {/* Ambient Glow — CSS animated gradient */}
       <div
         className="gpu-layer absolute right-0 top-0 h-[280px] w-[280px] glow-message"
