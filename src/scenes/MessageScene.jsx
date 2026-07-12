@@ -29,7 +29,6 @@ const MessageScene = memo(function MessageScene({
   const sectionRef = useRef(null)
   const intervalRef = useRef(null)
   const charIndexRef = useRef(0)
-  const buttonRef = useRef(null)
 
   // Only start typewriter once section scrolls into view
   useEffect(() => {
@@ -103,15 +102,6 @@ const MessageScene = memo(function MessageScene({
     }
   }, [show, inView, currentParaIndex, messages])
 
-  // Auto-scroll to button once typing finishes
-  useEffect(() => {
-    if (!allDone) return
-    const timer = setTimeout(() => {
-      buttonRef.current?.scrollIntoView({ block: 'nearest' })
-    }, 400)
-    return () => clearTimeout(timer)
-  }, [allDone])
-
   const handleOpenPrompt = useCallback(() => {
     setShowPrompt(true)
   }, [])
@@ -124,7 +114,7 @@ const MessageScene = memo(function MessageScene({
   if (!show) return null
 
   return (
-    <section ref={sectionRef} className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#050816]/90 py-12 text-white">
+    <section ref={sectionRef} className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#050816]/90 pt-12 pb-20 text-white">
       {/* Ambient Glow — CSS animated gradient */}
       <div
         className="gpu-layer absolute right-0 top-0 h-[280px] w-[280px] glow-message"
@@ -211,7 +201,6 @@ const MessageScene = memo(function MessageScene({
         {/* Navigation Button — appears after all messages shown */}
         {allDone && (
           <motion.div
-            ref={buttonRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}
