@@ -8,6 +8,7 @@ const PARTICLE_COUNT = 22
 const CoverScene = memo(function CoverScene({ onOpen }) {
   const [bursting, setBursting] = useState(false)
   const burstTimerRef = useRef(null)
+  const burstingRef = useRef(false)
 
   // Cleanup burst timer on unmount
   useEffect(() => {
@@ -35,10 +36,11 @@ const CoverScene = memo(function CoverScene({ onOpen }) {
   )
 
   const handleOpen = useCallback(() => {
-    if (bursting) return
+    if (burstingRef.current) return
+    burstingRef.current = true
     setBursting(true)
     burstTimerRef.current = setTimeout(() => onOpen(), 650)
-  }, [bursting, onOpen])
+  }, [onOpen])
 
   return (
     <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/90 text-white">
@@ -49,7 +51,7 @@ const CoverScene = memo(function CoverScene({ onOpen }) {
             animation: 'fade-in 1s ease-out forwards',
           }}
         >
-          For Someone Special ✨
+          For someone who means more than they know ✨
         </p>
 
         <h1

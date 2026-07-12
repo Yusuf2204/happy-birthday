@@ -15,7 +15,8 @@ const MessageScene = memo(function MessageScene({
       birthdayConfig.message.content
         .trim()
         .split(/\n\s*\n/)
-        .map(text => text.trim()),
+        .map(text => text.trim())
+        .filter(Boolean),
     []
   )
 
@@ -284,7 +285,7 @@ const MessageScene = memo(function MessageScene({
                 md:text-base
               "
             >
-              I kept one last thing for you.
+              There&apos;s one more thing I want to say.
             </motion.p>
 
             {/* CTA */}

@@ -13,7 +13,10 @@ function easeOutCubic(t) {
 }
 
 const AgeScene = memo(function AgeScene({ show, onNext }) {
-  const targetAge = calculateAge(birthdayConfig.person.birthDate)
+  const targetAge = useMemo(
+    () => calculateAge(birthdayConfig.person.birthDate),
+    []
+  )
   const [displayAge, setDisplayAge] = useState(0)
   const [counting, setCounting] = useState(false)
   const rafRef = useRef(null)
@@ -130,6 +133,18 @@ const AgeScene = memo(function AgeScene({ show, onNext }) {
         >
           years old ✨
         </motion.p>
+
+        {/* Meaningful tagline — appears when count finishes */}
+        {displayAge === targetAge && counting && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, delay: 0.3 }}
+            className="mt-1 text-[13px] md:text-sm italic text-yellow-200/60"
+          >
+            and every one of them mattered ✨
+          </motion.p>
+        )}
 
         {/* Stardust mini burst — appears when count finishes */}
         {displayAge === targetAge && counting && (

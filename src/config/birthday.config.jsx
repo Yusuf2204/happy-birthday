@@ -56,7 +56,7 @@ const birthdayConfig = {
 
   ui: {
     openButton: 'Open ✨',
-    endingText: 'Forever grateful for you ✨',
+    endingText: 'Grateful you exist ✨',
   },
 
   quote: {
