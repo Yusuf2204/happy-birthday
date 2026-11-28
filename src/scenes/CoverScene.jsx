@@ -3,33 +3,44 @@ import { motion } from 'framer-motion'
 import birthdayConfig from '../config/birthday.config'
 import FloatingSparkle from '../components/ui/FloatingSparkle'
 
-const PARTICLE_COUNT = 22
+const PARTICLE_COUNT = 24
+
+function pseudoRandom(seed) {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453
+  return x - Math.floor(x)
+}
 
 const CoverScene = memo(function CoverScene({ onOpen }) {
   const [bursting, setBursting] = useState(false)
+  const [portalOut, setPortalOut] = useState(false)
   const burstTimerRef = useRef(null)
+  const resetTimerRef = useRef(null)
   const burstingRef = useRef(false)
 
-  // Cleanup burst timer on unmount
+  // Cleanup timers on unmount
   useEffect(() => {
     return () => {
       if (burstTimerRef.current) clearTimeout(burstTimerRef.current)
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
     }
   }, [])
 
   const particles = useMemo(
     () =>
       Array.from({ length: PARTICLE_COUNT }, (_, i) => {
-        const angle = (i / PARTICLE_COUNT) * 360 + (Math.random() * 20 - 10)
-        const dist = 70 + Math.random() * 110
+        const r1 = pseudoRandom(i + 1)
+        const r2 = pseudoRandom(i + 101)
+        const r3 = pseudoRandom(i + 201)
+        const angle = (i / PARTICLE_COUNT) * 360 + (r1 * 20 - 10)
+        const dist = 75 + r2 * 115
         const rad = (angle * Math.PI) / 180
         return {
           id: i,
           x: Math.cos(rad) * dist,
           y: Math.sin(rad) * dist,
-          size: 2 + Math.random() * 5,
-          dur: 0.4 + Math.random() * 0.5,
-          delay: Math.random() * 0.08,
+          size: 2 + r3 * 4.5,
+          dur: 0.45 + r1 * 0.45,
+          delay: r2 * 0.08,
         }
       }),
     []
@@ -39,12 +50,31 @@ const CoverScene = memo(function CoverScene({ onOpen }) {
     if (burstingRef.current) return
     burstingRef.current = true
     setBursting(true)
-    burstTimerRef.current = setTimeout(() => onOpen(), 650)
+    setPortalOut(true)
+
+    burstTimerRef.current = setTimeout(() => {
+      onOpen()
+    }, 650)
+
+    // Restore cover visibility cleanly in case the user scrolls back up later
+    resetTimerRef.current = setTimeout(() => {
+      setPortalOut(false)
+      setBursting(false)
+      burstingRef.current = false
+    }, 1350)
   }, [onOpen])
 
   return (
-    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/90 text-white">
-      <div className="container-custom text-center -translate-y-6 md:translate-y-0">
+    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-transparent text-white">
+      <motion.div
+        animate={
+          portalOut
+            ? { scale: 1.04, opacity: 0, filter: 'blur(6px)' }
+            : { scale: 1, opacity: 1, filter: 'blur(0px)' }
+        }
+        transition={{ duration: 0.6, ease: 'easeInOut' }}
+        className="container-custom text-center -translate-y-6 md:translate-y-0"
+      >
         <p
           className="mb-4 text-[12px] uppercase tracking-[0.28em] sm:text-sm sm:tracking-[0.4em] text-yellow-300"
           style={{
@@ -63,9 +93,23 @@ const CoverScene = memo(function CoverScene({ onOpen }) {
           Happy Birthday
         </h1>
 
-        <FloatingSparkle className="right-[28%] top-[40%] md:right-[32%] md:top-[42%]"/>
+        <FloatingSparkle className="right-[28%] top-[40%] md:right-[32%] md:top-[42%]" />
 
         <span className="relative inline-block">
+          {/* Dual golden portal rings */}
+          {bursting && (
+            <>
+              <span
+                className="pointer-events-none absolute left-1/2 top-1/2 h-24 w-24 rounded-full border border-yellow-300/60 gpu-layer"
+                style={{ animation: 'ripple-expand 0.75s ease-out forwards' }}
+              />
+              <span
+                className="pointer-events-none absolute left-1/2 top-1/2 h-24 w-24 rounded-full border border-yellow-200/35 gpu-layer"
+                style={{ animation: 'ripple-expand 0.9s ease-out 0.12s forwards' }}
+              />
+            </>
+          )}
+
           {/* Particle burst */}
           {bursting &&
             particles.map((p) => (
@@ -98,7 +142,7 @@ const CoverScene = memo(function CoverScene({ onOpen }) {
             {birthdayConfig.ui.openButton}
           </motion.button>
         </span>
-      </div>
+      </motion.div>
     </section>
   )
 })

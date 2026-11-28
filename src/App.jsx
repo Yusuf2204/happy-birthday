@@ -10,6 +10,7 @@ import {
 import birthdayConfig from './config/birthday.config'
 
 import GalaxyBackground from './components/effects/GalaxyBackground'
+import StardustTrail from './components/effects/StardustTrail'
 import useBackgroundMusic from './hooks/useBackgroundMusic'
 import CoverScene from './scenes/CoverScene'
 
@@ -68,6 +69,7 @@ export default function App() {
   return (
     <main className="relative z-10">
       <GalaxyBackground />
+      <StardustTrail />
 
       {opened && (
         <Suspense fallback={null}>

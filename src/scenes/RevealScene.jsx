@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import birthdayConfig from '../config/birthday.config'
 import FloatingSparkle from '../components/ui/FloatingSparkle'
@@ -10,25 +10,50 @@ const RevealScene = memo(function RevealScene({
   onNext,
 }) {
   const name = birthdayConfig.person.name
+  const [inView, setInView] = useState(false)
   const [visibleCount, setVisibleCount] = useState(0)
+  const sectionRef = useRef(null)
 
   useEffect(() => {
     if (!show) return
-    setVisibleCount(0)
+    const el = sectionRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.35 }
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [show])
+
+  useEffect(() => {
+    if (!show || !inView) return
 
     const timers = []
     for (let i = 0; i < name.length; i++) {
       timers.push(
-        setTimeout(() => setVisibleCount(i + 1), 900 + i * LETTER_DELAY)
+        setTimeout(() => setVisibleCount(i + 1), 650 + i * LETTER_DELAY)
       )
     }
     return () => timers.forEach(clearTimeout)
-  }, [show, name.length])
+  }, [show, inView, name.length])
 
   if (!show) return null
 
+  const allRevealed = visibleCount >= name.length
+
   return (
-    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#050816]/90 text-white">
+    <section
+      ref={sectionRef}
+      className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-transparent text-white"
+    >
       {/* Warm Ambient Glow — CSS animated, gradient-based */}
       <div
         className="gpu-layer absolute left-1/2 top-[42%] h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 glow-soft"
@@ -67,46 +92,58 @@ const RevealScene = memo(function RevealScene({
           Happy Birthday
         </motion.h1>
 
-        {/* Name Reveal — letter by letter */}
+        {/* Name Reveal — letter by letter with golden shimmer on completion */}
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{
             duration: 1.2,
-            delay: 0.8,
+            delay: 0.6,
           }}
           className="heading-font mt-4 text-6xl text-yellow-300 sm:text-7xl md:text-7xl gpu-layer"
           style={{
             animation: 'pulse-subtle-sm 8s 2s ease-in-out infinite',
           }}
         >
-          {[...name].map((letter, i) => (
-            <span key={i} className="relative inline-block">
-              <span
-                className="inline-block gpu-layer"
-                style={{
-                  opacity: i < visibleCount ? 1 : 0,
-                  transform: i < visibleCount ? 'translateY(0)' : 'translateY(8px)',
-                  transition: `opacity 0.25s ease-out, transform 0.35s ease-out`,
-                }}
-              >
-                {letter}
-              </span>
-              {/* Sparkle on reveal */}
-              {i < visibleCount && (
+          {[...name].map((letter, i) => {
+            const isRevealed = i < visibleCount
+            return (
+              <span key={i} className="relative inline-block">
                 <span
-                  className="gpu-layer pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 text-xs text-yellow-200/70"
+                  className={`inline-block gpu-layer ${allRevealed ? 'text-gold-shimmer' : ''}`}
                   style={{
-                    animation: 'sparkle-float 2.5s ease-in-out forwards',
+                    opacity: isRevealed ? 1 : 0,
+                    transform: isRevealed
+                      ? 'translateY(0) scale(1)'
+                      : 'translateY(12px) scale(0.92)',
+                    transition:
+                      'opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
                 >
-                  ✦
+                  {letter}
                 </span>
-              )}
-            </span>
-          ))}
-          {' '}✨
+                {/* Sparkle on reveal */}
+                {isRevealed && (
+                  <span
+                    className="gpu-layer pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 text-xs text-yellow-200/75"
+                    style={{
+                      animation: 'sparkle-float 2.6s ease-in-out forwards',
+                    }}
+                  >
+                    ✦
+                  </span>
+                )}
+              </span>
+            )
+          })}
+          {' '}
+          <span
+            className="inline-block transition-opacity duration-500"
+            style={{ opacity: allRevealed ? 1 : 0 }}
+          >
+            ✨
+          </span>
         </motion.h2>
 
         <FloatingSparkle className="left-[62%] top-[38%]" />
@@ -119,7 +156,7 @@ const RevealScene = memo(function RevealScene({
           viewport={{ once: true }}
           transition={{
             duration: 1.2,
-            delay: 1.4 + name.length * 0.18,
+            delay: 1.2 + name.length * 0.18,
           }}
           className="mx-auto mt-8 max-w-md text-[15px] leading-relaxed text-slate-300 md:text-base"
         >
@@ -132,7 +169,7 @@ const RevealScene = memo(function RevealScene({
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1, delay: 2.2 + name.length * 0.18 }}
+          transition={{ duration: 1, delay: 2 + name.length * 0.18 }}
           className="mx-auto mt-12 md:mt-16"
         >
           <button

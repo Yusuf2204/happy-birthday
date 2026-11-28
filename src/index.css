@@ -325,6 +325,57 @@ section {
   }
 }
 
+/* ── Golden Shimmer & Portal Ripples ─────────────────── */
+
+@keyframes gold-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #ca8a04 0%,
+    #fef08a 25%,
+    #fffbeb 45%,
+    #ffd700 60%,
+    #ca8a04 85%,
+    #fef08a 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: gold-shimmer 7s linear infinite;
+}
+
+@keyframes ripple-expand {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
 /* ── Reduced motion ──────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
@@ -332,6 +383,12 @@ section {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  .text-gold-shimmer {
+    background: none;
+    color: #fde047;
+    -webkit-text-fill-color: #fde047;
   }
 
   html {
